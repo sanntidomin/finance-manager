@@ -1,0 +1,23 @@
+# Archivos compilados
+bin/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.log
+
+# JARs (opcional - descomentar si no quieres subirlos)
+# lib/*.jar
+
+# Configuración local sensible
+src/com/financemanager/config/*.properties
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Temporales
+*.tmp
+*.bak
