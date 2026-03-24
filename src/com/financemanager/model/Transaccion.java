@@ -1,4 +1,4 @@
-package src.com.financemanager.model;
+package com.financemanager.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

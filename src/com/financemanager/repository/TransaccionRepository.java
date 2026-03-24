@@ -1,13 +1,12 @@
-package src.com.financemanager.repository;
+package com.financemanager.repository;
 
+import com.financemanager.config.DatabaseConfig;
+import com.financemanager.model.Transaccion;
 import java.math.BigDecimal;
 import java.sql.*;
-import java.time.LocalDate;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import src.com.financemanager.config.DatabaseConfig;
-import src.com.financemanager.model.Transaccion;
 
 public class TransaccionRepository {
     

@@ -1,4 +1,4 @@
-package src.com.financemanager.config;
+package com.financemanager.config;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
