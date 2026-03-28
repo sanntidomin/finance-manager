@@ -1,30 +1,20 @@
 package com.financemanager.config;
 
-import com.zaxxer.hikari.HikariConfig;
-import com.zaxxer.hikari.HikariDataSource;
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConfig {
     
-    private static HikariDataSource dataSource;
-    
-    static {
-        HikariConfig config = new HikariConfig();
-        config.setJdbcUrl("jdbc:postgresql://localhost:5432/finance_db");
-        config.setUsername("postgres");
-        config.setPassword("");  // ⚠️ CAMBIA POR TU CONTRASEÑA
-        config.setMaximumPoolSize(5);
-        dataSource = new HikariDataSource(config);
-    }
+    private static final String URL = "jdbc:postgresql://localhost:5432/finance_db";
+    private static final String USER = "postgres";
+    private static final String PASSWORD = "mi_nueva_clave_123";  // 
     
     public static Connection getConnection() throws SQLException {
-        return dataSource.getConnection();
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
     
     public static void close() {
-        if (dataSource != null) {
-            dataSource.close();
-        }
+        // No hay pool que cerrar
     }
 }

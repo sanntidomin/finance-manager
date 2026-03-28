@@ -86,27 +86,3 @@ public class ReporteRepository {
         return resultados;
     }
 }
-
-class CategoriaGasto {
-    public String categoria;
-    public BigDecimal totalGastado;
-    public BigDecimal porcentaje;
-    
-    public CategoriaGasto(String categoria, BigDecimal totalGastado, BigDecimal porcentaje) {
-        this.categoria = categoria;
-        this.totalGastado = totalGastado;
-        this.porcentaje = porcentaje;
-    }
-}
-
-class ComparativaMensual {
-    public int mes;
-    public BigDecimal totalGastado;
-    public BigDecimal mesAnterior;
-    
-    public ComparativaMensual(int mes, BigDecimal totalGastado, BigDecimal mesAnterior) {
-        this.mes = mes;
-        this.totalGastado = totalGastado;
-        this.mesAnterior = mesAnterior;
-    }
-}
