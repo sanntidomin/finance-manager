@@ -8,7 +8,7 @@ public class DatabaseConfig {
     
     private static final String URL = "jdbc:postgresql://localhost:5432/finance_db";
     private static final String USER = "postgres";
-    private static final String PASSWORD = "mi_nueva_clave_123";  // 
+    private static final String PASSWORD = "mi_nueva_clave_123";  // ⚠️ TU NUEVA CONTRASEÑA AQUÍ
     
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);

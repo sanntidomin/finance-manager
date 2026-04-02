@@ -4,7 +4,7 @@ import com.financemanager.config.DatabaseConfig;
 import com.financemanager.model.Transaccion;
 import java.math.BigDecimal;
 import java.sql.*;
-
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,6 +29,31 @@ public class TransaccionRepository {
             }
             return transaccion;
         }
+    }
+    
+    public List<Transaccion> obtenerTodas() throws SQLException {
+        String sql = "SELECT * FROM transacciones ORDER BY fecha DESC";
+        List<Transaccion> transacciones = new ArrayList<>();
+        
+        try (Connection conn = DatabaseConfig.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            
+            while (rs.next()) {
+                Transaccion t = new Transaccion(
+                    rs.getLong("usuario_id"),
+                    rs.getLong("categoria_id"),
+                    rs.getBigDecimal("monto"),
+                    rs.getString("descripcion"),
+                    rs.getDate("fecha").toLocalDate(),
+                    rs.getString("tipo")
+                );
+                t.setId(rs.getLong("id"));
+                transacciones.add(t);
+            }
+        }
+        
+        return transacciones;
     }
     
     public List<ResumenGastos> obtenerGastosPorMes(Long usuarioId, int anno) throws SQLException {
